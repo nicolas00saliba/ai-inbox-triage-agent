@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio demonstration of an AI inbox triage console. Synthetic data only. Not client work."
+    />
+    <meta name="theme-color" content="#07080f" />
+    <title>Inbox Triage — Portfolio demonstration</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script>
+      (function () {
+        var theme = localStorage.getItem("triage-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="shell bar">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2ee9c8" />
+                <stop offset="1" stop-color="#8b7cff" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#mark)" />
+            <path d="M8 12.2h16l-8 6.4-8-6.4z" fill="#07080f" />
+            <path d="M8 13v8.2h16V13" fill="none" stroke="#07080f" stroke-width="1.7" />
+          </svg>
+          <div>
+            <p class="brand-name">Inbox Triage</p>
+            <p class="brand-sub">Portfolio demonstration</p>
+          </div>
+        </div>
+        <nav class="views" aria-label="Sections">
+          <button type="button" data-view="overview" class="active">Overview</button>
+          <button type="button" data-view="review">
+            Review
+            <span id="review-count" class="count">0</span>
+          </button>
+        </nav>
+        <div class="bar-actions">
+          <p class="demo-chip">Portfolio demo · not client work</p>
+          <p id="mode-chip" class="mode-chip">Offline rules</p>
+          <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch theme">
+            <svg class="when-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="when-light" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15.5 14.5A6.5 6.5 0 0 1 9 4.2 7 7 0 1 0 19.8 15a6.5 6.5 0 0 1-4.3-.5z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button id="open-composer" type="button" class="btn primary">New message</button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <p class="boot">Portfolio demonstration. Loading the synthetic inbox…</p>
+    </main>
+    <dialog id="composer" aria-labelledby="composer-title">
+      <form id="composer-form">
+        <div class="dialog-head">
+          <div>
+            <p class="kicker">Test the pipeline</p>
+            <h2 id="composer-title">Triage a message</h2>
+          </div>
+          <button type="button" class="icon-btn" id="close-composer" aria-label="Close">×</button>
+        </div>
+        <label>
+          Source
+          <select name="source">
+            <option value="email">Email</option>
+            <option value="chat">Chat</option>
+            <option value="form">Web form</option>
+            <option value="api">API</option>
+          </select>
+        </label>
+        <label>
+          Sender
+          <input name="sender" required minlength="3" maxlength="200" placeholder="Avery Cole &lt;avery.cole@example.com&gt;" />
+        </label>
+        <label>
+          Subject
+          <input name="subject" required maxlength="300" placeholder="Checkout API returning 502s" />
+        </label>
+        <label>
+          Body
+          <textarea name="body" required rows="5" maxlength="20000" placeholder="Tell the agent what the customer wrote."></textarea>
+        </label>
+        <label>
+          Idempotency key
+          <input name="idempotency_key" maxlength="200" placeholder="Optional — replays return the original result" />
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" id="cancel-composer">Cancel</button>
+          <button type="submit" class="btn primary">Run triage</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toasts" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
